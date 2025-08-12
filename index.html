@@ -1,0 +1,789 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MUGENKAI 2025 - Japanese Language & Culture Fest</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@700;800&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-red: #CC1F26;
+            --secondary-navy: #0B2D59;
+            --accent-pink: #FFB6C1;
+            --pure-white: #FFFFFF;
+            --light-gray: #F8F9FA;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+            color: var(--secondary-navy);
+        }
+        
+        h1, h2, h3, h4 {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), 
+                        url('https://images.unsplash.com/photo-1492571350019-22de08371fd3?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1953&q=80');
+            background-size: cover;
+            background-position: center;
+            min-height: 100vh;
+            color: var(--pure-white);
+            display: flex;
+            align-items: center;
+            position: relative;
+        }
+        
+        .hero::after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 100px;
+            background: linear-gradient(to bottom, transparent, var(--light-gray));
+        }
+        
+        .hero-content {
+            animation: fadeInUp 1s ease-out;
+        }
+        
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+        
+        .hero .subtitle {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+        }
+        
+        .highlight-box {
+            background-color: rgba(204, 31, 38, 0.8);
+            padding: 1rem;
+            border-radius: 8px;
+            margin: 1.5rem 0;
+            animation: pulse 2s infinite;
+        }
+        
+        .btn-primary {
+            background-color: var(--primary-red);
+            border: none;
+            padding: 0.8rem 2rem;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+        
+        .btn-primary:hover {
+            background-color: #a5191f;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+        
+        .btn-outline-light {
+            transition: all 0.3s;
+        }
+        
+        .btn-outline-light:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+        
+        /* Events Section */
+        .section-title {
+            color: var(--primary-red);
+            position: relative;
+            margin-bottom: 3rem;
+            text-align: center;
+        }
+        
+        .section-title::after {
+            content: "";
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background-color: var(--primary-red);
+        }
+        
+        .event-card {
+            border: none;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s;
+            margin-bottom: 2rem;
+            height: 100%;
+        }
+        
+        .event-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+        }
+        
+        .event-card .card-header {
+            background-color: var(--primary-red);
+            color: white;
+            font-weight: 600;
+            padding: 1rem;
+        }
+        
+        .event-icon {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            color: var(--primary-red);
+        }
+        
+        /* Schedule Section */
+        .timeline {
+            position: relative;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .timeline::after {
+            content: '';
+            position: absolute;
+            width: 4px;
+            background-color: var(--primary-red);
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            margin-left: -2px;
+        }
+        
+        .timeline-item {
+            padding: 10px 40px;
+            position: relative;
+            width: 50%;
+            box-sizing: border-box;
+            animation: fadeIn 1s ease-out;
+        }
+        
+        .timeline-item::after {
+            content: '';
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background-color: var(--pure-white);
+            border: 4px solid var(--primary-red);
+            border-radius: 50%;
+            top: 15px;
+            z-index: 1;
+        }
+        
+        .left {
+            left: 0;
+            text-align: right;
+        }
+        
+        .right {
+            left: 50%;
+            text-align: left;
+        }
+        
+        .left::after {
+            right: -12px;
+        }
+        
+        .right::after {
+            left: -12px;
+        }
+        
+        .timeline-content {
+            padding: 20px;
+            background-color: var(--light-gray);
+            border-radius: 8px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        /* FAQ Section */
+        .accordion-button:not(.collapsed) {
+            background-color: rgba(204, 31, 38, 0.1);
+            color: var(--primary-red);
+            font-weight: 500;
+        }
+        
+        .accordion-button:focus {
+            box-shadow: none;
+            border-color: rgba(204, 31, 38, 0.25);
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--secondary-navy);
+            color: white;
+            padding: 3rem 0;
+        }
+        
+        .social-icon {
+            color: white;
+            font-size: 1.5rem;
+            margin: 0 10px;
+            transition: all 0.3s;
+        }
+        
+        .social-icon:hover {
+            color: var(--accent-pink);
+            transform: translateY(-3px);
+        }
+        
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+        
+        @keyframes pulse {
+            0% {
+                box-shadow: 0 0 0 0 rgba(204, 31, 38, 0.4);
+            }
+            70% {
+                box-shadow: 0 0 0 10px rgba(204, 31, 38, 0);
+            }
+            100% {
+                box-shadow: 0 0 0 0 rgba(204, 31, 38, 0);
+            }
+        }
+        
+        /* Responsive Adjustments */
+        @media (max-width: 992px) {
+            .hero h1 {
+                font-size: 2.8rem;
+            }
+            
+            .hero .subtitle {
+                font-size: 1.3rem;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.3rem;
+            }
+            
+            .hero .subtitle {
+                font-size: 1.1rem;
+            }
+            
+            .timeline::after {
+                left: 31px;
+            }
+            
+            .timeline-item {
+                width: 100%;
+                padding-left: 70px;
+                padding-right: 25px;
+            }
+            
+            .timeline-item::after {
+                left: 21px;
+            }
+            
+            .left::after, .right::after {
+                left: 21px;
+            }
+            
+            .left, .right {
+                left: 0;
+                text-align: left;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .section-title {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top" style="background-color: rgba(11, 45, 89, 0.9);">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="#">MUGENKAI 2025</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#events">Events</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#schedule">Schedule</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#faq">FAQ</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#contact">Contact</a>
+                    </li>
+                    <li class="nav-item ms-lg-2">
+                        <a class="btn btn-outline-light btn-sm mt-1 mt-lg-0" href="#register">Register Now</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-8 mx-auto text-center hero-content">
+                    <h1 class="mb-3">Japanese Language & Culture Fest 2025</h1>
+                    <p class="subtitle">Discover Japanese — language, careers, and anime fun!</p>
+                    
+                    <div class="highlight-box">
+                        <p class="mb-0 fw-bold">Japanese Orientation Program (Open to All) — Discover the beauty of Japanese and unlock career paths in Japan.</p>
+                    </div>
+                    
+                    <div class="d-flex flex-column flex-sm-row justify-content-center gap-3">
+                        <a href="#register" class="btn btn-primary btn-lg">Register Now (₹100)</a>
+                        <a href="#" class="btn btn-outline-light btn-lg">Download Brochure</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Events Section -->
+    <section id="events" class="py-5 bg-light">
+        <div class="container py-5">
+            <h2 class="section-title">Our Events</h2>
+            
+            <div class="row g-4">
+                <!-- Event 1 -->
+                <div class="col-md-6 col-lg-3">
+                    <div class="event-card">
+                        <div class="card-header">
+                            <i class="fas fa-globe-asia me-2"></i> Japanese Orientation Program
+                        </div>
+                        <div class="card-body text-center">
+                            <div class="event-icon">
+                                <i class="fas fa-chalkboard-teacher"></i>
+                            </div>
+                            <h5 class="card-title">Open to All</h5>
+                            <p class="card-text">Discover the beauty of Japanese and unlock exciting career paths in Japan.</p>
+                            <p class="text-muted"><small>Materials: None</small></p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Event 2 -->
+                <div class="col-md-6 col-lg-3">
+                    <div class="event-card">
+                        <div class="card-header">
+                            <i class="fas fa-language me-2"></i> Nihongo Quest
+                        </div>
+                        <div class="card-body text-center">
+                            <div class="event-icon">
+                                <i class="fas fa-search"></i>
+                            </div>
+                            <h5 class="card-title">N4 level or below</h5>
+                            <p class="card-text">Test interpretation & quiz skills for growing Japanese learners.</p>
+                            <p class="text-muted"><small>Rounds: Interpretation, Japanese Quiz</small></p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Event 3 -->
+                <div class="col-md-6 col-lg-3">
+                    <div class="event-card">
+                        <div class="card-header">
+                            <i class="fas fa-flag me-2"></i> Nihongo Kickstart
+                        </div>
+                        <div class="card-body text-center">
+                            <div class="event-icon">
+                                <i class="fas fa-rocket"></i>
+                            </div>
+                            <h5 class="card-title">For Complete Beginners</h5>
+                            <p class="card-text">Fun, easy games to spark your curiosity for learning Japanese.</p>
+                            <p class="text-muted"><small>Rounds: Kanji Shape Match, Fact or Myth</small></p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Event 4 -->
+                <div class="col-md-6 col-lg-3">
+                    <div class="event-card">
+                        <div class="card-header">
+                            <i class="fas fa-tv me-2"></i> Animethon
+                        </div>
+                        <div class="card-body text-center">
+                            <div class="event-icon">
+                                <i class="fas fa-film"></i>
+                            </div>
+                            <h5 class="card-title">Open to All</h5>
+                            <p class="card-text">Show off your anime knowledge in three thrilling rounds.</p>
+                            <p class="text-muted"><small>Rounds: Connections, Dialogue Hunt, Ultimate Anime Quiz</small></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Schedule Section -->
+    <section id="schedule" class="py-5">
+        <div class="container py-5">
+            <h2 class="section-title">Event Schedule</h2>
+            <p class="text-center mb-5">Date: [Insert Date] — Venue: [Insert Venue]</p>
+            
+            <div class="timeline">
+                <!-- Item 1 -->
+                <div class="timeline-item left">
+                    <div class="timeline-content">
+                        <h5>09:00 – 09:30</h5>
+                        <p>Registration & Arrival</p>
+                    </div>
+                </div>
+                
+                <!-- Item 2 -->
+                <div class="timeline-item right">
+                    <div class="timeline-content">
+                        <h5>09:30 – 11:00</h5>
+                        <p>Japanese Orientation Program (All)</p>
+                    </div>
+                </div>
+                
+                <!-- Item 3 -->
+                <div class="timeline-item left">
+                    <div class="timeline-content">
+                        <h5>11:00 – 14:00</h5>
+                        <p>Simultaneous Track A: Nihongo Quest (N5→N4 learners)</p>
+                        <p>Simultaneous Track B: Nihongo Kickstart (Beginners)</p>
+                    </div>
+                </div>
+                
+                <!-- Item 4 -->
+                <div class="timeline-item right">
+                    <div class="timeline-content">
+                        <h5>14:30 – 16:30</h5>
+                        <p>Animethon (All)</p>
+                    </div>
+                </div>
+                
+                <!-- Item 5 -->
+                <div class="timeline-item left">
+                    <div class="timeline-content">
+                        <h5>16:30 – 17:00</h5>
+                        <p>Prize distribution & Closing</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center mt-5">
+                <a href="#" class="btn btn-outline-primary">
+                    <i class="fas fa-download me-2"></i> Download Full Schedule (PDF)
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Participation Rules -->
+    <section class="py-5 bg-light">
+        <div class="container py-5">
+            <div class="row">
+                <div class="col-lg-8 mx-auto text-center">
+                    <h3 class="mb-4">How to Participate</h3>
+                    
+                    <div class="card border-primary">
+                        <div class="card-body">
+                            <ul class="list-unstyled text-start">
+                                <li class="mb-3"><i class="fas fa-check-circle text-primary me-2"></i> Anyone can join Orientation Program & Animethon</li>
+                                <li class="mb-3"><i class="fas fa-check-circle text-primary me-2"></i> Choose either Nihongo Quest or Nihongo Kickstart (not both)</li>
+                                <li class="mb-3"><i class="fas fa-check-circle text-primary me-2"></i> Registration fee: ₹100 per participant</li>
+                                <li class="mb-3"><i class="fas fa-check-circle text-primary me-2"></i> Last date: 20th August 2025</li>
+                                <li><i class="fas fa-check-circle text-primary me-2"></i> College ID required at event</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Registration Section -->
+    <section id="register" class="py-5">
+        <div class="container py-5">
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <h2 class="section-title">Register Now</h2>
+                    
+                    <div class="card shadow">
+                        <div class="card-body p-4">
+                            <div class="text-center mb-4">
+                                <h4 class="text-primary">Join the Japanese Language & Culture Fest 2025</h4>
+                                <p>Registration fee: ₹100 per participant</p>
+                            </div>
+                            
+                            <div class="text-center">
+                                <a href="https://forms.google.com/your-form-link" class="btn btn-primary btn-lg" target="_blank">
+                                    <i class="fas fa-pencil-alt me-2"></i> Register via Google Form
+                                </a>
+                                <p class="mt-3 text-muted">You will be redirected to our Google Form for registration</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section id="faq" class="py-5 bg-light">
+        <div class="container py-5">
+            <h2 class="section-title">Frequently Asked Questions</h2>
+            
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <div class="accordion" id="faqAccordion">
+                        <!-- FAQ 1 -->
+                        <div class="accordion-item mb-3 border-0 shadow-sm">
+                            <h3 class="accordion-header" id="headingOne">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne">
+                                    Who can participate in these events?
+                                </button>
+                            </h3>
+                            <div id="collapseOne" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">
+                                    The Orientation Program and Animethon are open to all students. Nihongo Quest is for students with N4 level or below Japanese proficiency, while Nihongo Kickstart is designed for complete beginners.
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- FAQ 2 -->
+                        <div class="accordion-item mb-3 border-0 shadow-sm">
+                            <h3 class="accordion-header" id="headingTwo">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTwo">
+                                    What is the registration fee and what does it include?
+                                </button>
+                            </h3>
+                            <div id="collapseTwo" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">
+                                    The registration fee is ₹100 per participant, which covers access to all events you're eligible for, event materials, and participation certificates.
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- FAQ 3 -->
+                        <div class="accordion-item mb-3 border-0 shadow-sm">
+                            <h3 class="accordion-header" id="headingThree">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseThree">
+                                    What is the last date for registration?
+                                </button>
+                            </h3>
+                            <div id="collapseThree" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">
+                                    The last date for registration is 20th August 2025. No registrations will be accepted after this date.
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- FAQ 4 -->
+                        <div class="accordion-item mb-3 border-0 shadow-sm">
+                            <h3 class="accordion-header" id="headingFour">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseFour">
+                                    What should I bring to the event?
+                                </button>
+                            </h3>
+                            <div id="collapseFour" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">
+                                    Please bring your college ID card, a printed copy of your registration confirmation, and basic stationery (pencil, eraser). If you're participating in Nihongo Quest, you may bring proof of your Japanese proficiency level (optional).
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- FAQ 5 -->
+                        <div class="accordion-item mb-3 border-0 shadow-sm">
+                            <h3 class="accordion-header" id="headingFive">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseFive">
+                                    Can I participate in multiple events?
+                                </button>
+                            </h3>
+                            <div id="collapseFive" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">
+                                    You can participate in the Orientation Program and/or Animethon along with either Nihongo Quest or Nihongo Kickstart (but not both as they happen simultaneously).
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-5">
+        <div class="container py-5">
+            <h2 class="section-title">Contact Us</h2>
+            
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="card mb-4 border-0 shadow-sm h-100">
+                        <div class="card-body">
+                            <h4 class="card-title text-primary"><i class="fas fa-users me-2"></i> Event Coordinators</h4>
+                            <ul class="list-unstyled mt-4">
+                                <li class="mb-3">
+                                    <h5>John Doe</h5>
+                                    <p class="mb-1"><i class="fas fa-phone-alt me-2"></i> <a href="tel:+919876543210">+91 98765 43210</a></p>
+                                    <p><i class="fas fa-envelope me-2"></i> <a href="mailto:john@example.com">john@example.com</a></p>
+                                </li>
+                                <li>
+                                    <h5>Jane Smith</h5>
+                                    <p class="mb-1"><i class="fas fa-phone-alt me-2"></i> <a href="tel:+919876543211">+91 98765 43211</a></p>
+                                    <p><i class="fas fa-envelope me-2"></i> <a href="mailto:jane@example.com">jane@example.com</a></p>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-6">
+                    <div class="card border-0 shadow-sm h-100">
+                        <div class="card-body">
+                            <h4 class="card-title text-primary"><i class="fas fa-map-marker-alt me-2"></i> Venue</h4>
+                            <div class="mt-4">
+                                <p><strong>College Auditorium</strong></p>
+                                <p>Main Campus Building</p>
+                                <p>Your College Name</p>
+                                <p>City, State - 123456</p>
+                                
+                                <div class="mt-4">
+                                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3503.837260087547!2d77.20986531508162!3d28.57265998244111!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x390ce2a99b6f9fa7%3A0x83a25e55f0af54c8!2sIndia%20Gate!5e0!3m2!1sen!2sin!4v1629984965789!5m2!1sen!2sin" width="100%" height="200" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="pt-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4 mb-4 mb-md-0">
+                    <h5 class="text-white mb-4">MUGENKAI 2025</h5>
+                    <p>Japanese Language & Culture Fest for engineering students. Discover the beauty of Japanese language, culture, and career opportunities.</p>
+                </div>
+                
+                <div class="col-md-4 mb-4 mb-md-0">
+                    <h5 class="text-white mb-4">Quick Links</h5>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="#events" class="text-white">Events</a></li>
+                        <li class="mb-2"><a href="#schedule" class="text-white">Schedule</a></li>
+                        <li class="mb-2"><a href="#register" class="text-white">Register</a></li>
+                        <li class="mb-2"><a href="#faq" class="text-white">FAQ</a></li>
+                        <li><a href="#contact" class="text-white">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div class="col-md-4">
+                    <h5 class="text-white mb-4">Connect With Us</h5>
+                    <div class="social-icons mb-4">
+                        <a href="#" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                    <p class="text-white-50"><small>© 2025 MUGENKAI. All rights reserved.</small></p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Custom JS -->
+    <script>
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+        
+        // Navbar background change on scroll
+        window.addEventListener('scroll', function() {
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 50) {
+                navbar.style.backgroundColor = 'var(--secondary-navy)';
+                navbar.style.boxShadow = '0 2px 10px rgba(0, 0, 0, 0.1)';
+            } else {
+                navbar.style.backgroundColor = 'rgba(11, 45, 89, 0.9)';
+                navbar.style.boxShadow = 'none';
+            }
+        });
+        
+        // Animation on scroll
+        const animateOnScroll = function() {
+            const elements = document.querySelectorAll('.timeline-item, .event-card');
+            
+            elements.forEach(element => {
+                const elementPosition = element.getBoundingClientRect().top;
+                const windowHeight = window.innerHeight;
+                
+                if (elementPosition < windowHeight - 100) {
+                    element.style.opacity = '1';
+                }
+            });
+        };
+        
+        // Initialize elements as invisible
+        document.addEventListener('DOMContentLoaded', function() {
+            const elements = document.querySelectorAll('.timeline-item, .event-card');
+            elements.forEach(element => {
+                element.style.opacity = '0';
+                element.style.transition = 'opacity 0.6s ease-out';
+            });
+            
+            // Run once on load
+            animateOnScroll();
+        });
+        
+        // Run on scroll
+        window.addEventListener('scroll', animateOnScroll);
+    </script>
+</body>
+</html>
